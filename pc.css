@@ -113,3 +113,7 @@ html.w560 #war{width:196px;top:104px;padding:7px 9px}html.w560 #war .fd{min-heig
 /* 공력 80 시험용 인물(trial.js) */
 #hello .card.trial{width:min(620px,calc(100vw - 24px));padding:14px 18px;text-align:center}#hello .card.trial button{width:auto}#hello .card.trial .k{justify-content:center;gap:6px}#hello .card.trial.slim{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;width:min(820px,calc(100vw - 24px));padding:8px 18px}
 #pc .fly{width:100%;height:30px;margin-top:8px;background:var(--head);color:#fff0cc;box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* 전쟁터의 돌격 */
+#rush{position:fixed;left:10px;top:112px;width:200px;padding:9px 12px 10px;color:var(--ink);background:url(c-cloth.png) 0 0/48px;border:1px solid var(--edge);box-shadow:inset 0 0 0 1px var(--hi),inset 0 0 0 2px var(--lo),inset 0 0 0 3px var(--edge);pointer-events:none;z-index:2}#rush[hidden]{display:none}#rush b{font-weight:400;font-size:14px;color:var(--gold)}#rush p{margin:3px 0 0;font-size:13px}
+#rush i{display:block;height:9px;background:#07080c;border:1px solid #3c3a40;margin-top:3px}#rush u{display:block;height:100%;background:#4a7aa8}#rush.jp u{background:#a83e2c}

@@ -41,7 +41,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*
 const troops=s=>A.E.filter(m=>m.war&&!m.dead&&(!s||R.mob[m.kind].side===s)),myName=()=>A.S.name||'나';
 // ---------- 길: 가려는 곳에서 거꾸로 퍼져 나간 거리표. 들은 바뀌지 않으므로 한 번만 만든다 ----------
 const MAPS={};
-function field(x,y){const id=x+','+y;if(MAPS[id])return MAPS[id];const{w,h,o}=A.nav(),D=new Int32Array(w*h).fill(1e9),B=[];let s=(y>>3)*w+(x>>3);D[s]=0;B[0]=[s];
+function field(x,y){const id=A.key+x+','+y;if(MAPS[id])return MAPS[id];const{w,h,o}=A.nav(),D=new Int32Array(w*h).fill(1e9),B=[];let s=(y>>3)*w+(x>>3);D[s]=0;B[0]=[s];
  for(let d=0;d<B.length;d++)for(const c of B[d]||[]){if(D[c]!==d)continue;const X=c%w,Y=(c-X)/w;for(const[a,b,l]of[[1,0,5],[-1,0,5],[0,1,5],[0,-1,5],[1,1,7],[-1,1,7],[1,-1,7],[-1,-1,7]]){const u=X+a,v=Y+b,n=v*w+u;if(u<0||v<0||u>=w||v>=h||o[n]||a&&b&&(o[Y*w+u]||o[v*w+X]))continue;if(d+l<D[n]){D[n]=d+l;(B[d+l]??=[]).push(n)}}}
  return MAPS[id]={w,h,D}}
 function toward(F,x,y){const{w,h,D}=F,X=x>>3,Y=y>>3,at=(a,b)=>a<0||b<0||a>=w||b>=h?1e9:D[b*w+a],d=at(X,Y);let u=0,v=0,best=1e9,B=[0,0];for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const n=at(X+a,Y+b);if(n<best){best=n;B=[a,b]}const f=at(X+a*3,Y+b*3),l=Math.hypot(a,b);if(f<1e9&&n<1e9&&d<1e9&&f<d){u+=a/l*(d-f)/l;v+=b/l*(d-f)/l}}return u||v?[u,v]:B}
@@ -82,7 +82,7 @@ function soldier(m,dt){const k=R.mob[m.kind];m.hot=Math.max(0,m.hot-dt);m.mine=M
    else if(dist(m,t)<Math.min(k.hit||k.range,70)+22)strikeAt(t,m)}}if(m.w<=0){m.st='idle';m.cool=rnd(.8,1.5)}return}
  // 상대 찾기
  m.look-=dt;if(m.look<=0||t&&gone(t)){m.look=rnd(.35,.6);const see=k.m==='shoot'?195:170;let best=null,l=see;for(const o of A.E){if(!o.war||o.dead||R.mob[o.kind].side===k.side)continue;const q=dist(m,o)+(o===m.vs?-26:0);if(q<l){l=q;best=o}}
-  if(k.side!==G.me&&!A.P.down){const q=dist(m,A.P)+(m.vs===A.P?-26:0)-(m.mine>0?70:0),n=A.E.reduce((a,o)=>a+(o.war&&!o.dead&&o!==m&&o.vs===A.P?1:0),0);if(q<l&&(n<4||m.mine>0&&n<6))best=A.P}m.vs=best}
+  if(k.side!==G.me&&!A.P.down){const q=dist(m,A.P)+(m.vs===A.P?-26:0)-(m.mine>0?70:0)+(best&&best===m.vs&&!(m.mine>0)?90:0),n=A.E.reduce((a,o)=>a+(o.war&&!o.dead&&o!==m&&o.vs===A.P?1:0),0);if(q<l&&(n<4||m.mine>0&&n<6))best=A.P}m.vs=best}
  const v=m.vs&&!gone(m.vs)?m.vs:null;let X=0,Y=0,sp=k.sp;
  if(v&&!(m.follow>0&&dist(m,A.P)>240)){const q=dist(m,v),x=v.x-m.x,y=v.y-m.y,l=Math.hypot(x,y)||1,reach=k.m==='shoot'?k.range:m.up?46:k.range-4;
   if(k.lead)skill(m,v,q);
@@ -156,5 +156,5 @@ const says={al:'충주로 갈 사람을 찾는다. 신립 장군이 달천 벌�
 for(const[at,id,x,y]of[['town','wr_town',470,900],['hanyang','wr_hy',920,1730],['yoyang','wr_yy',1180,1660]])put(at,[{id,n:'모병하는 군관',x,y,wear:w.off,say:says.al,svc:['towar']}]);
 for(const[at,id,x,y]of[['tsushima','wr_ts',960,1180],['busan','wr_bs',740,940]])put(at,[{side:'jp',id,n:'모병하는 무사',x,y,wear:w.kat,say:says.jp,svc:['towar']}]);
 for(const id of['dc_off','dc_joff'])R.folk.find(f=>f.id===id).svc=['war','warhome'];
-self.WAR={get held(){return held>0||A.key!==was_&&PAIR.includes(was_)&&PAIR.includes(A.key)},key:KEY,T,EDGE,svc,init(a){A=a;Object.assign(a.SVC,svc);hud()},tick,mob(m,dt){if(!G)return false;soldier(m,dt);return true},start,rise,rally,floor,poles,pole,over,panel,get on(){return G&&!G.over?G:null},get state(){return G},field};
+self.WAR={get held(){return held>0||A.key!==was_&&PAIR.includes(was_)&&PAIR.includes(A.key)},key:KEY,T,EDGE,svc,init(a){A=a;Object.assign(a.SVC,svc);hud()},tick,mob(m,dt){if(!G)return false;soldier(m,dt);return true},start,rise,rally,floor,poles,pole,over,panel,get on(){return G&&!G.over?G:null},get state(){return G},field,toward};
 }
