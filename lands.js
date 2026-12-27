@@ -52,7 +52,8 @@ put(D,[
  {side:'jp',id:'dc_jinn',n:'진중 밥 짓는 병사',x:1300,y:1700,rest:5,wear:light,say:'부산에서 여기까지 열흘 남짓 걸었어요. 밥 짓는 자리가 날마다 바뀌어요.',sell:['onigiri','dried','stew','tea']},
  {side:'jp',id:'dc_jdoc',n:'군의',x:1350,y:1722,wear:med,say:'말발굽에 밟힌 사람은 겉이 멀쩡해도 속이 터져 있소. 배를 눌러 보고 아프면 말하시오.',sell:['tea','herb'],svc:['cure']},
  {side:'jp',id:'dc_joff',n:'선봉대 무사',x:1250,y:1672,wear:kat,say:'저들은 강을 등지고 섰다. 물러설 데가 없는 사람은 무섭다. 가운데 진창을 피하고 가장자리로 돌아라. 공력이 25는 되어야 나간다.'}]);
-Object.assign(R.folk.find(f=>f.id==='tg_inn'),{say:'북쪽 바위굴은 쇠 캐던 폐광이에요. 남쪽 강가 샛길로 가면 달천 벌이고요. 거기서는 두 나라 군사가 맞서 있어요. 밤이면 말 우는 소리가 여기까지 들려요.'});
+put('tangeum',[{id:'tg_road',n:'달천 벌 길목의 역졸',x:980,y:1062,wear:jo('jeo_black',{hat:'band'}),say:'동쪽으로 뻗은 이 큰길 끝이 달천 벌이오. 두 나라 군사가 거기서 맞서고 있소. 신립 장군도, 쓰시마의 소 요시토시도 그 들에 있소. 남쪽은 새재, 북쪽은 한양 가는 길이오.'}]);
+Object.assign(R.folk.find(f=>f.id==='tg_inn'),{say:'북쪽 바위굴은 쇠 캐던 폐광이에요. 이 앞 큰길을 따라 동쪽으로 가면 달천 벌이고요. 거기서는 두 나라 군사가 맞서 있어요. 밤이면 말 우는 소리가 여기까지 들려요.'});
 // 두 장수가 떨어뜨리는 것. 그림은 pixel-source/lords2.py, 무기의 세기는 armory.js 의 LORD
 const o=R.drop.odds,drop=(q,rare,epic)=>[...Object.entries(q).map(([i,s])=>[i,o[s],s==='right'?'arms':'gear']),[rare,o.rare,'rare'],[epic,o.epic,'epic']];
 const SS=['k_helm_shin','k_ar_shin','k_robe_shin','k_tiger','k_quiver_tiger','k_bow_shin'],SO=['j_helm_so','j_ar_so','j_hita_so','j_bag_so','j_sune_so','j_jin_so','j_jumonji'];
@@ -110,7 +111,7 @@ force('saejae',21,'새재','선봉대',[
  ['rfoot',620,870],['rfoot',780,860],['rfoot',700,880],['rbow',560,880],['rbow',820,880],['rfoot',900,900],['rsword',740,820],['rfoot',980,880],['rbow',690,600],['rsword',820,620],['rfoot',900,480],['rfoot',650,330],['rbow',620,260],
  ['vfoot',674,1010],['vfoot',780,1050],['vfoot',880,1060],['vspear',720,1120],['vspear',960,1050],['vgun',820,1120],['vgun',620,1190],['vkat',758,1166],['vfoot',700,1240],['vspear',560,1290],['vgun',700,1310],['vkat',760,1360],['vfoot',1040,1010]]);
 force('tangeum',24,'충주','선봉대',[
- ['rfoot',1120,820],['rfoot',1200,770],['rbow',1160,740],['rsword',1240,820],['rfoot',960,360],['rfoot',860,330],['rbow',894,298],['rsword',820,400],['rfoot',980,620],
+ ['rfoot',1120,820],['rfoot',1198,774],['rbow',1160,740],['rsword',1240,820],['rfoot',960,360],['rfoot',860,330],['rbow',894,298],['rsword',820,400],['rfoot',990,614],
  ['vfoot',700,880],['vfoot',642,882],['vspear',660,950],['vgun',638,958],['vkat',720,980],['vfoot',880,1080],['vspear',780,1100],['vgun',900,1130],['vfoot',760,620],['vspear',700,680]]);
 force('namhan',27,'한강','선봉대',[
  ['rfoot',620,1010],['rfoot',700,1040],['rbow',660,1080],['rsword',760,1000],['rfoot',860,860],['rbow',900,820],['rsword',820,760],['rfoot',560,1050],
