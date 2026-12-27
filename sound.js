@@ -3,10 +3,10 @@
 // 곡이나 소리를 바꾸려면 같은 이름의 mp3 만 갈아 끼운다(곡은 LEN 의 길이도). 만드는 법: rpg/sound/README.md
 {const t=self.__t,R=RULES,KEY='sanyang-snd',PAD=.1,
 // 곡의 길이(초). 파일은 앞뒤로 0.2초씩 더 길다
-LEN={title:87.36,field:82.08,town:83.16,war:80.64,hunt:62.208,ming:71.264,japan:76,rain:16,night:16,wind:16},
-// 어디서 어떤 곡이 나오는가. 여기 없는 곳은 조선 들판(field)이고, 전쟁터(R.castle)는 저절로 war
+LEN={title:87.36,field:82.08,town:83.16,war:80.64,warmi:72.16,warjp:64,hunt:62.208,ming:71.264,japan:76,rain:16,night:16,wind:16},
+// 어디서 어떤 곡이 나오는가. 여기 없는 곳은 조선 들판(field)이고, 전쟁터(R.castle)는 저절로 war. 전쟁터의 곡은 인물의 나라를 따른다(WARS, 없으면 조선의 war)
 AT={town:'town hanyang jwasu pyongyang uiju janchi tut_jo hoeryong neung neungsil',ming:'yoyang sanhae bukgyeong yodeul yoha yeongwon nanha mangru bonghwang cheonsan tut_mi',japan:'tsushima nagoya osaka kyoto juraku yodo tsusan busan yongsan tut_jp',war:'dalcheon saejae tangeum bukcheon hamheung haejeong gilju haengju byeokje pyjeon sunwae sawae ulwae'},
-WINDY='cheollyeong gilju mangru yeongwon hoeryong feala burak'.split(' '),WHERE={};for(const k in AT)for(const p of AT[k].split(' '))WHERE[p]=k;
+WINDY='cheollyeong gilju mangru yeongwon hoeryong feala burak'.split(' '),WARS={mi:'warmi',jp:'warjp'},WHERE={};for(const k in AT)for(const p of AT[k].split(' '))WHERE[p]=k;
 // 갑옷의 재질. 여기 없는 갑옷은 쇠 비늘(plate), 갑옷이 없으면 맨옷(cloth)
 const STUFF={leather:'ar_paper b_fur n_ar_hide k_vest_jung k_3_vest m_a3_arm m_a2_arm n_ar_khan',chain:'ar_mail m_ar_mail m_ar_ma'},MADE={};for(const k in STUFF)for(const i of STUFF[k].split(' '))MADE[i]=k;
 const V=Object.assign({m:55,s:70},(()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{}})()),keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch{}},loud=v=>(v/100)**1.6;
@@ -43,7 +43,7 @@ self.SND={
  fray:safe(m=>{const k=R.mob[m.kind];if(Math.random()<.5)play('clash',{g:.3,at:m,gap:.3,key:'fray'});else play(`hit-${stuff(k)}-${ab()}`,{g:.4,at:m,gap:.3,key:'fray'})}),
  get now(){return{music:cur?.n,amb:Object.keys(amb),state:ac?.state,heard,V}},play};
 // 지금 어울리는 곡: 사냥터에서 싸움이 붙으면 사냥 곡으로, 싸움이 그치고 한참 지나면 돌아온다
-function pickTune(){if(!t.S)return'title';const k=t.key;if(R.castle?.[k]||WHERE[k]==='war')return'war';if(heat>1.2&&!TOWNS.town[k])calm=0;if(calm<16&&!TOWNS.town[k])return'hunt';return WHERE[k]||(t.M?.dark?'town':'field')}
+function pickTune(){if(!t.S)return'title';const k=t.key;if(R.castle?.[k]||WHERE[k]==='war')return WARS[t.S.nation]||'war';if(heat>1.2&&!TOWNS.town[k])calm=0;if(calm<16&&!TOWNS.town[k])return'hunt';return WHERE[k]||(t.M?.dark?'town':'field')}
 function tick(dt){if(!ac||ac.state!=='running')return;const S=t.S,P=t.P;clock+=dt;
  if(S&&t.M){
   let hot=false;for(const m of t.E){if(m.dead)continue;const d=Math.hypot(m.x-P.x,m.y-P.y);if(d>360||!foes(m))continue;if(m.mad>0&&(m.hot>0||m.st!=='idle'||m.me>0)&&!R.mob[m.kind].flee)hot=true;if(d<250&&R.mob[m.kind].boss&&!met.has(m)){met.add(m);play('boss',{g:.9,gap:4})}}
@@ -51,7 +51,7 @@ function tick(dt){if(!ac||ac.state!=='running')return;const S=t.S,P=t.P;clock+=d
   // 발소리: 걸은 거리만큼
   const now={slot:t.slot,key:t.key,x:P.x,y:P.y,coin:S.coin,lv:S.lv},b=seen;if(b&&b.slot===now.slot){const d=Math.hypot(now.x-b.x,now.y-b.y);if(b.key===now.key&&d<30){walk+=d;if(walk>(t.runOn?34:25)){walk=0;foot=(foot+1)%4;play('step',{g:.34,gap:.12,cut:[foot*.34,.32]})}}if(now.coin!==b.coin&&!P.down)play('coin',{g:.6,gap:.25});if(now.lv>b.lv)play('level',{g:.95,gap:1})}seen=now;
   const w=(t.open?1:0)+Object.values(self.PC?.WIN||{}).filter(o=>!o.w.hidden).length;if(w>wins)play('open',{g:.6,gap:.1});wins=w;
-  const out=!!SKY.area[t.key]&&!t.M.dark,A=t.AIR,war=pickTune()==='war';around('rain',out&&/rain|storm/.test(A.k)?.75:0);around('night',out&&!war&&/clear|cloud|fog/.test(A.k)&&SKY.name(S.day%1)==='밤'?.5:0);around('wind',out&&(A.k==='snow'||WINDY.includes(t.key))&&A.k!=='rain'?.5:0)
+  const out=!!SKY.area[t.key]&&!t.M.dark,A=t.AIR,war=pickTune().startsWith('war');around('rain',out&&/rain|storm/.test(A.k)?.75:0);around('night',out&&!war&&/clear|cloud|fog/.test(A.k)&&SKY.name(S.day%1)==='밤'?.5:0);around('wind',out&&(A.k==='snow'||WINDY.includes(t.key))&&A.k!=='rain'?.5:0)
  }else{seen=null;wins=0;for(const n of['rain','night','wind'])around(n,0)}
  music(V.m>0?pickTune():null)}
 let before=performance.now();setInterval(()=>{const n=performance.now(),dt=Math.min(.5,(n-before)/1000);before=n;safe(tick)(dt)},90);
