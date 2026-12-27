@@ -3,7 +3,7 @@
 // 곡이나 소리를 바꾸려면 같은 이름의 mp3 만 갈아 끼운다(곡은 LEN 의 길이도). 만드는 법: rpg/sound/README.md
 {const t=self.__t,R=RULES,KEY='sanyang-snd',PAD=.1,
 // 곡의 길이(초). 파일은 앞뒤로 0.2초씩 더 길다
-LEN={title:87.36,field:82.08,town:83.16,war:75.84,warmi:82.72,warjp:64,hunt:62.208,ming:71.264,japan:76,rain:16,night:16,wind:16},
+LEN={title:87.36,field:82.08,town:83.16,war:71.04,warmi:58.24,warjp:64,hunt:62.208,ming:71.264,japan:76,rain:16,night:16,wind:16},
 // 어디서 어떤 곡이 나오는가. 여기 없는 곳은 조선 들판(field)이고, 전쟁터(R.castle)는 저절로 war. 전쟁터의 곡은 인물의 나라를 따른다(WARS, 없으면 조선의 war)
 AT={town:'town hanyang jwasu pyongyang uiju janchi tut_jo hoeryong neung neungsil',ming:'yoyang sanhae bukgyeong yodeul yoha yeongwon nanha mangru bonghwang cheonsan tut_mi',japan:'tsushima nagoya osaka kyoto juraku yodo tsusan busan yongsan tut_jp',war:'dalcheon saejae tangeum bukcheon hamheung haejeong gilju haengju byeokje pyjeon sunwae sawae ulwae'},
 WINDY='cheollyeong gilju mangru yeongwon hoeryong feala burak'.split(' '),WARS={mi:'warmi',jp:'warjp'},WHERE={};for(const k in AT)for(const p of AT[k].split(' '))WHERE[p]=k;
