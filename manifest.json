@@ -1,6 +1,6 @@
 {
 "format": 1,
-"version": "1798350849-8c1e",
+"version": "1798351132-42dc",
 "files": {
 "Galmuri-LICENSE.txt": {
 "h": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1",
@@ -31,16 +31,16 @@
 "n": 203332
 },
 "anju-things-glow.png": {
-"h": "f94cec25b9e11386d3b1be33ca822207d7c769a499d1a1030df3b2d16a70d1d5",
-"n": 9288
+"h": "d587fcb7113f25e3f3bfa00c967872b347bc57d0b5a0aff828977e98b4147bc0",
+"n": 3535
 },
 "anju-things.png": {
-"h": "3ca1a401562b182fffd94e78cc45ce38d32218ac85a4c1f1a0371840d23844bb",
-"n": 1192036
+"h": "797e9cae52476f58bda7d88f58fb12c144b7667004e0a5123fb6d5d169085b94",
+"n": 1191029
 },
 "anju.png": {
-"h": "101a0e1422bce7b6223f061bb8a5a56d13d1c3bb2a0511ef30fa114fe7aefaad",
-"n": 467251
+"h": "8b8585b83562e3ec76b7f5ec31aada59a56d3620035d061f8bccf0eb99ef6d9d",
+"n": 460865
 },
 "armory.js": {
 "h": "c726a83cb4f3ba2a071d7cfd0285bbd16a77c25b7e15273eaa8e65bd8156d654",
@@ -211,8 +211,8 @@
 "n": 895412
 },
 "data.json": {
-"h": "e878878dae93887bb3d5d9d1ccfc8dcf300d7ef74912051ca5698684c4970eb0",
-"n": 11425471
+"h": "65d3531a8ab03b09fe89576fc4d3ffe78d824588715fdf903e7705b5b18d6daa",
+"n": 11425730
 },
 "drum.js": {
 "h": "fbbe6eb33772eb78cc2c3289fb3293aeb062edce9755bbbd0c1582fb1bcc93a9",
@@ -243,8 +243,8 @@
 "n": 20683
 },
 "game.js": {
-"h": "3a161f5195fbb530ee84b039d382ecac78d8c3a8f56cb8cd44c7573667ae91b8",
-"n": 163796
+"h": "3bb1b973a8f1c44dcacdf3417e232ea1b4b199f30f4d7e8536c8b3e53e3df8d0",
+"n": 164269
 },
 "gear.json": {
 "h": "be7a50098984e755123241ff7d3c4ba00d7aa7017ee7ee51e296e52f60861587",
@@ -379,8 +379,8 @@
 "n": 406395
 },
 "index.html": {
-"h": "1f6516051b464ee592bfbcf65bf7ffc6cdfa29915d32c28db9227a3ee075cd40",
-"n": 13901
+"h": "23cff9dfb59fefbb6ddaeef1d05613ed5b472bdec1ba65d02c638fc76cec677b",
+"n": 13932
 },
 "jabi-things-glow.png": {
 "h": "8f90b5b1ddf3e6f1f1ea9d49d318dae252c0b7b70511febcc4b9a014335154c7",
@@ -666,6 +666,10 @@
 "h": "4f4566d77d430a937ad1039dfab733946c984104cef0a2b17578507393b9240a",
 "n": 151241
 },
+"post.js": {
+"h": "7aec9e539e0efbbe02a273c628000ac4302957996656a8b811ee8a3d872f6933",
+"n": 6299
+},
 "pyegwang-things.png": {
 "h": "6ec374c9b80f11095d54729f5385b66d683ef8c21b73507f4489bf47d998e6bd",
 "n": 13467
@@ -879,8 +883,8 @@
 "n": 9743
 },
 "siege.js": {
-"h": "3daa64fccb57084c1028cd34e8741a396d49702625375179f4b4762b85ac6696",
-"n": 25383
+"h": "ec0daaa07e6525827349f2673773e1c6b1408cf8769c54c8a2bac271ce468343",
+"n": 25396
 },
 "skin-a.png": {
 "h": "f2b75f0fbab56ff1c7061c663ae0a0b1657221eb0a8d31a1b391ed4c2957eb1d",
@@ -1071,8 +1075,8 @@
 "n": 9913
 },
 "worldmap.js": {
-"h": "d4adc038d0b7e4e5a9b881aa7ae1531309f33c7fc617134e2a127d7e3c0240e8",
-"n": 26618
+"h": "8f380514b3c74bd31a9b9f9707b689109cd6f2b75f5a27188c1523ea03a89b82",
+"n": 26778
 },
 "worldmap.webp": {
 "h": "1d8138211d15b8c8c882593be06085caa521cc1f68007e7895540519aa9506ac",
@@ -1155,5 +1159,5 @@
 "n": 637306
 }
 },
-"at": "c6f245a6e6cf019c290b7bad9e263a296b438936"
+"at": "148b1c594802112948f5cfb04ade01a3119e4b84"
 }
