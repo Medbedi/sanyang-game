@@ -2,45 +2,61 @@
 // 전쟁터의 돌격. 공격하는 쪽 한 무리가 몇 분마다 북소리와 함께 상대 진영으로 달려든다(동민, 2026-12-27). war.js 와 ranks.js 다음, game.js 앞에 읽는다.
 // 맵마다의 표는 MAP 하나다. 다른 전쟁터에 넣을 때는 여기에 한 줄을 더한다. 숫자는 T.
 // 북이 울리면 덤으로 온 병사와 가까이 서 있던 병사가 모이고, 지키는 쪽도 몇 사람이 목으로 모인다. 끝나면 덤은 물러가 사라지고 나머지는 제자리로 돌아간다. 쓰러진 병사는 곧 다시 채워진다.
+// 끄기: ON.auto 를 0 으로 하면 저절로 오는 돌격이, ON.drum 을 0 으로 하면 플레이어의 북(drum.js)이 사라진다. 저장에는 아무것도 남기지 않으므로 언제든 껐다 켤 수 있다.
 {
+const ON={auto:1,drum:1};
 const R=RULES,T={
  first:40,gap:130,   // 맵에 들어와 첫 북이 울리기까지, 돌격이 끝나고 다음 북까지
+ rest:50,            // 내가 북을 친 돌격 뒤에 저절로 오는 돌격까지 적어도
  drum:13,            // 북이 울리고 달려 나가기까지
  last:110,           // 이보다 길어지면 물러난다
  few:3,              // 남은 돌격대가 이만큼이면 무너진 것이다
+ push:7,             // 이만큼 몰려들면 나 혼자서는 목을 지키지 못한다
  hold:7,             // 지키는 사람이 없는 목을 이만큼 차지하면 뚫은 것이다
  blow:[.06,.12],     // 병사의 한 대가 상대 생명력에서 깎는 몫
  wall:1.65,          // 지키는 쪽이 돌격대를 칠 때의 세기
  on:3,               // 한꺼번에 나를 노리는 돌격대
  refill:14,          // 끝난 뒤 쓰러진 병사가 다시 서기까지
+ // 내가 끼면 상대에게 뒷부대가 붙는다. per: 내가 이만큼(적 몇 사람 몫) 깎을 때마다, men: 이만큼 더 온다, max: 많아야 몇 번, wind: 그때마다 상대 병사가 세지는 몫, more: 늘어나는 시간, over: 내 공력이 이 전쟁터보다 이만큼 높을 때마다 한 사람씩 더(많아야 plus)
+ aid:{per:2.2,men:3,max:5,wind:.17,more:12,over:18,plus:3},
  xp:{win:8,lose:3,full:3}};   // 끝났을 때의 경험치(비슷한 상대 몇 명 값). full 은 다 받는 데 드는 몫(적 몇 사람만큼 깎았는지)
 const MAP={
- // from: 덤이 나타나는 곳(나에게서 먼 쪽), at: 모이는 곳, to: 노리는 목, camp: 돌격대가 나를 노리지 않는 곳(두 진영과 샛길, 드나드는 길)
- saejae:{side:'jp',army:'선봉대',from:[[700,1500],[1010,1335]],at:[760,1290],to:[800,590],gate:'주흘관',join:5,guard:12,
-  band:['vkat','vspear','vfoot','vfoot','vgun','vspear','vfoot','vgun','vfoot','vspear','vfoot','vkat'],
-  camp:[[1000,420,1600,660],[1000,1220,1600,1420],[0,560,560,760],[120,60,560,460],[540,0,720,290],[600,1400,800,1560]]}};
+ // auto: 저절로 돌격하는 편, camp: 돌격대가 나를 노리지 않는 곳(두 진영과 샛길, 드나드는 길), way: 편마다의 돌격 길
+ // way 의 from: 덤이 나타나는 곳(나에게서 먼 쪽), at: 모이는 곳, to: 노리는 목, rear: 막는 쪽의 뒷부대가 나타나는 곳, gate: 목의 이름
+ saejae:{auto:'jp',camp:[[1000,420,1600,660],[1000,1220,1600,1420],[0,560,560,760],[120,60,560,460],[540,0,720,290],[600,1400,800,1560]],way:{
+  jp:{army:'선봉대',from:[[700,1500],[1010,1335]],at:[760,1290],to:[800,590],rear:[[690,420],[980,560]],gate:'주흘관',join:5,guard:12,more:['vfoot','vspear','vkat'],
+   band:['vkat','vspear','vfoot','vfoot','vgun','vspear','vfoot','vgun','vfoot','vspear','vfoot','vkat']},
+  al:{army:'새재 군사',from:[[690,420],[980,560]],at:[790,610],to:[700,1290],rear:[[700,1500],[1010,1335]],gate:'남쪽 진',join:5,guard:12,more:['rfoot','rfoot','rsword'],
+   band:['rsword','rfoot','rfoot','rfoot','rbow','rfoot','rfoot','rbow','rfoot','rfoot','rsword','rsword']}}}};
 let A=null,G=null,box=null,was=null,wait=T.first;
 const rnd=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.25),sideOf=m=>R.mob[m.kind].side,mine=()=>SIDES.of(A.S),josa=(s,a,b)=>s+((s.charCodeAt(s.length-1)-44032)%28?a:b);
 const safe=p=>G.map.camp.some(([a,b,c,d])=>p.x>a&&p.y>b&&p.x<c&&p.y<d),live=r=>G.men.filter(m=>!m.dead&&(!r||m.rush?.role===r));
 const seen=m=>Math.abs(m.x-A.P.x)<620&&Math.abs(m.y-A.P.y)<400;
 // ---------- 시작과 끝 ----------
-function drum(){const q=MAP[A.key],id=k=>R.mob[k+'@'+A.key]?k+'@'+A.key:k,foe=q.side==='jp'?'al':'jp';G={key:A.key,map:q,foe,t:-T.drum,men:[],me:0,held:0,n:0,phase:'drum'};
+const id=k=>R.mob[k+'@'+A.key]?k+'@'+A.key:k,other=s=>s==='jp'?'al':'jp';
+// side 편이 돌격한다. by 가 있으면 플레이어가 북을 친 것이고, 그 둘레의 병사도 따라나선다
+function begin(side,by){const M=MAP[A.key],q=M?.way[side];if(!q||G)return false;q.side=side;q.camp=M.camp;const foe=other(side);G={key:A.key,map:q,foe,by,t:-T.drum,men:[],me:0,held:0,n:0,phase:'drum',aid:0};
  const far=(L,p)=>[...L].sort((a,b)=>Math.hypot(b[0]-p.x,b[1]-p.y)-Math.hypot(a[0]-p.x,a[1]-p.y))[0],[x,y]=far(q.from,A.P);
  const near=(s,[X,Y],n)=>A.E.filter(m=>!m.dead&&sideOf(m)===s&&!R.mob[m.kind].boss&&!(m.mad>0)).sort((a,b)=>Math.hypot(a.x-X,a.y-Y)-Math.hypot(b.x-X,b.y-Y)).slice(0,n);
  const enlist=(m,role,extra)=>{m.rush={role,extra,home:[m.hx,m.hy],a:Math.random()*6.28,r:rnd(14,70),bias:rnd(-.25,.25)};m.vs=null;m.st='idle';G.men.push(m)};
- for(const m of near(q.side,q.at,q.join))enlist(m,'atk',0);for(const m of near(foe,q.to,q.guard))enlist(m,'def',0);
- q.band.forEach((k,i)=>{const[a,b]=A.free(x+rnd(-46,46),y+rnd(-26,26),30),m=A.add(id(k),a,b);enlist(m,'atk',1);if(!i)m.rush.lead=1});G.n=live('atk').length;
- A.sign('북소리가 울린다');A.say(mine()===q.side?`${josa(q.army,'이','가')} ${josa(q.gate,'으로','로')} 돌격할 준비를 해요. 함께 달려 나가세요`:`${josa(q.army,'이','가')} ${josa(q.gate,'으로','로')} 몰려올 거예요. 문 앞을 막으세요`,1);hud()}
+ for(const m of near(q.side,q.at,q.join))enlist(m,'atk',0);if(by)for(const m of near(q.side,[by.x,by.y],4))if(!m.rush&&dist(m,by)<320)enlist(m,'atk',0);for(const m of near(foe,q.to,q.guard))enlist(m,'def',0);
+G.enlist=enlist;G.far=far;
+ q.band.forEach((k,i)=>{const m=extra(k,x,y,'atk');if(!i)m.rush.lead=1});G.n=live('atk').length;
+ A.sign(by?'북을 울렸다':'북소리가 울린다');A.say(by?`${josa(q.army,'이','가')} 북소리를 듣고 모여요. 북이 멎으면 ${josa(q.gate,'으로','로')} 돌격해요`:mine()===q.side?`${josa(q.army,'이','가')} ${josa(q.gate,'으로','로')} 돌격할 준비를 해요. 함께 달려 나가세요`:`${josa(q.army,'이','가')} ${josa(q.gate,'으로','로')} 몰려올 거예요. 문 앞을 막으세요`,1);hud();return true}
+function extra(k,x,y,role){const[a,b]=A.free(x+rnd(-46,46),y+rnd(-26,26),30),m=A.add(id(k),a,b);G.enlist(m,role,1);return m}
+// 내가 낀 편으로 기울지 않게, 내가 깎은 만큼 상대의 뒷부대가 온다
+function aid(){const a=T.aid;if(G.phase!=='go'||G.aid>=a.max||G.me<a.per*(G.aid+1))return;G.aid++;const q=G.map,s=other(mine()),atk=s===q.side,w=MAP[G.key].way[s],[x,y]=G.far(atk?q.from:q.rear,A.P);const lv=R.mob[id(w.more[0])].lv||0,n=a.men+Math.max(0,Math.min(a.plus,Math.floor((A.S.lv-lv)/a.over)));for(let i=0;i<n;i++){const m=extra(w.more[i%w.more.length],x,y,atk?'atk':'def');if(!i)m.rush.lead=1}if(atk)G.n+=n;G.long=(G.long||0)+a.more;
+ A.say(`적의 뒷부대가 와요${G.aid>1?`(${G.aid}번째)`:''}`,1);if(G.aid===1)A.sign('적의 뒷부대가 온다')}
 function finish(how){const q=G.map,s=mine(),atk=s===q.side,won=(how==='through')===atk,part=Math.min(1,G.me/T.xp.full);G.phase='back';G.t=0;
  A.sign(how==='through'?(atk?`${josa(q.gate,'을','를')} 뚫었다`:`${josa(q.gate,'이','가')} 뚫렸다`):atk?'돌격이 막혔다':`${josa(q.gate,'을','를')} 지켜 냈다`);
  A.say(how==='through'?(atk?`${josa(q.gate,'을','를')} 넘어섰어요. 뒤따르는 군사가 없어 곧 물러나요`:`적이 문을 넘어섰다가 물러나요. 군사를 다시 모아 막아야 해요`):atk?'살아남은 군사들이 물러나요. 곧 다시 모여요':'적이 물러나요. 숨을 고르고 다음 북소리를 기다리세요',1);
  if(part>=.1){const lv=Math.max(...q.band.map(k=>R.mob[k+'@'+G.key]?.lv||0)),x=R.xpOf(Math.round(R.foe(lv).xp*(won?T.xp.win:T.xp.lose)*part),A.S.lv,lv);A.exp(x);A.say(`함께 ${atk?'돌격한':'막아 낸'} 몫으로 경험치 +${x}`)}
  for(const m of G.men)if(m.rush){m.vs=null;m.st='idle';m.rush.role='home';m.rush.rest=0}for(const m of A.E)if(m.dead&&sideOf(m)&&!R.mob[m.kind].boss&&!m.rush?.extra)m.back=Math.min(m.back,m.dead+T.refill);hud()}
 // 맵을 떠나거나 다 돌아갔을 때. 덤은 지우고 나머지는 제자리로
-function clear(){if(!G)return;const g=G;G=null;wait=T.gap;for(const m of g.men){if(!m.rush)continue;const h=m.rush.home;if(!m.rush.extra){[m.hx,m.hy]=h;if(A.key!==g.key&&!m.dead)[m.x,m.y]=h}m.gone_=m.rush.extra;m.rush=null}
+function clear(){if(!G)return;const g=G;G=null;wait=g.by?Math.max(wait,T.rest):T.gap;for(const m of g.men){if(!m.rush)continue;const h=m.rush.home;if(!m.rush.extra){[m.hx,m.hy]=h;if(A.key!==g.key&&!m.dead)[m.x,m.y]=h}m.gone_=m.rush.extra;m.rush=null}
  if(A.key===g.key)A.E=A.E.filter(m=>!m.gone_);else A.sweep(g.key,m=>!m.gone_);hud()}
 // ---------- 병사 한 사람 ----------
-function hit(t){const k=R.mob[t.kind];t.hot=.12;if(seen(t))A.FX.push({k:'spark',x:t.x,y:t.y-28,t:0,life:.16});A.wound(t,k.hp*rnd(...T.blow)*(t.rush?.role==='atk'?T.wall:1),0);if(t.hp<=0){A.shared(t);t.st='idle'}}
+function hit(t){const k=R.mob[t.kind],up=1+(sideOf(t)===mine()?G.aid*T.aid.wind:0);t.hot=.12;if(seen(t))A.FX.push({k:'spark',x:t.x,y:t.y-28,t:0,life:.16});A.wound(t,k.hp*rnd(...T.blow)*(t.rush?.role==='atk'?T.wall:1)*up,0);if(t.hp<=0){A.shared(t);t.st='idle'}}
 function mob(m,dt){const q=m.rush;if(!q||!G)return false;if(m.dead){if(q.extra)m.back=1e9;else{[m.hx,m.hy]=q.home;m.rush=null}return false}
  const k=R.mob[m.kind],P=A.P,pal=k.side===mine(),far=dist(m,P);
  // 나를 노리는 것은 몇 사람뿐이고, 진영과 샛길에 있는 사람은 먼저 치지 않는다. 얻어맞으면 누구든 돌아본다
@@ -65,12 +81,12 @@ const fieldTo=(x,y)=>{const F=G.way??={},id=x+','+y;return F[id]??=(([a,b])=>WAR
 function clearTo(a,b){const{w,o}=A.nav(),n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/8);for(let i=1;i<n;i++){const x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(o[(y>>3)*w+(x>>3)])return false}return true}
 // ---------- 한 순간씩 ----------
 function tick(dt){if(A.key!==was){if(G)clear();was=A.key;wait=T.first}const q=MAP[A.key];if(!q||WAR.on)return;
- if(!G){if((wait-=dt)<=0)drum();return}G.t+=dt;
- if(G.phase==='drum'){if(((G.beat=(G.beat||0)-dt))<=0){G.beat=1.3;A.FX.push({k:'ring',x:q.at[0],y:q.at[1],t:0,life:.9,r:90,c:'#e8a060'})}if(G.t>=0){G.phase='go';for(const m of G.men)if(m.rush)m.rush.rest=0;A.sign('돌격!');A.shake(.25)}}
- else if(G.phase==='go'){const L=live('atk'),to={x:q.to[0],y:q.to[1]},in_=L.filter(m=>dist(m,to)<120).length,def=A.E.some(m=>!m.dead&&sideOf(m)===G.foe&&dist(m,to)<150)||mine()===G.foe&&!A.P.down&&dist(A.P,to)<130;
-  G.held=in_>=3&&!def?G.held+dt:Math.max(0,G.held-dt);if(L.length<=T.few)finish('broken');else if(G.held>=T.hold)finish('through');else if(G.t>T.last)finish('late')}
- else{const L=A.E.filter(m=>m.rush);for(const m of L)if(m.rush.extra&&(m.dead>6||!m.dead&&(Math.hypot(m.x-m.rush.home[0],m.y-m.rush.home[1])<70||G.t>8&&!seen(m))))m.gone_=1;if(L.some(m=>m.gone_))A.E=A.E.filter(m=>!m.gone_);if(!A.E.some(m=>m.rush)||G.t>40&&!A.E.some(m=>m.rush&&seen(m))||G.t>90)clear()}
- hud()}
+ if(!G){if(ON.auto&&(wait-=dt)<=0)begin(q.auto);return}G.t+=dt;
+ step(dt,G.map);hud()}
+function step(dt,q){if(G.phase==='drum'){if(((G.beat=(G.beat||0)-dt))<=0){G.beat=G.by?.65:1.3;const c=G.by||{x:q.at[0],y:q.at[1]};A.FX.push({k:'ring',x:c.x,y:c.y,t:0,life:.9,r:90,c:'#e8a060'})}if(G.t>=0){G.phase='go';for(const m of G.men)if(m.rush)m.rush.rest=0;A.sign('돌격!');A.shake(.25)}}
+ else if(G.phase==='go'){const L=live('atk'),to={x:q.to[0],y:q.to[1]},in_=L.filter(m=>dist(m,to)<120).length,def=A.E.some(m=>!m.dead&&sideOf(m)===G.foe&&dist(m,to)<150)||in_<T.push&&mine()===G.foe&&!A.P.down&&dist(A.P,to)<130;
+  aid();G.held=in_>=3&&!def?G.held+dt:Math.max(0,G.held-dt);if(L.length<=T.few)finish('broken');else if(G.held>=T.hold)finish('through');else if(G.t>T.last+(G.long||0))finish('late')}
+ else{const L=A.E.filter(m=>m.rush);for(const m of L)if(m.rush.extra&&(m.dead>6||!m.dead&&(Math.hypot(m.x-m.rush.home[0],m.y-m.rush.home[1])<70||G.t>8&&!seen(m))))m.gone_=1;if(L.some(m=>m.gone_))A.E=A.E.filter(m=>!m.gone_);if(!A.E.some(m=>m.rush)||G.t>40&&!A.E.some(m=>m.rush&&seen(m))||G.t>90)clear()}}
 // 적과 싸우며 깎은 몫(적 몇 사람만큼인지)
 function mark(m,d){if(G&&G.phase!=='back'&&sideOf(m)&&sideOf(m)!==mine())G.me+=d/R.mob[m.kind].hp}
 // ---------- 그림과 상태 창 ----------
@@ -79,5 +95,5 @@ function over(g,cx,cy,clock){if(!G||G.phase==='back')return;for(const m of G.men
 const el=(t,s)=>{const e=document.createElement(t);if(s)e.textContent=s;return e},text=(e,s)=>{if(e._t!==s){e._t=s;e.textContent=s}};
 function hud(){if(!box){box=el('div');box.id='rush';box.hidden=true;box.append(el('b'),el('p'),el('i'),el('p'));box.children[2].append(el('u'));document.body.append(box)}box.hidden=!G||G.phase==='back';if(box.hidden)return;const[a,b,i,c]=box.children,q=G.map,L=live('atk').length,atk=mine()===q.side;box.className=q.side;
  text(a,G.t<0?`북소리. ${Math.ceil(-G.t)}초 뒤 돌격`:`${q.army}의 돌격`);text(b,`돌격대 ${L}/${G.n}명`);i.firstChild.style.width=L/G.n*100+'%';text(c,G.held>1?(atk?`${josa(q.gate,'을','를')} 뚫는 중이에요`:`${josa(q.gate,'이','가')} 뚫리고 있어요`):atk?`함께 ${josa(q.gate,'을','를')} 넘으세요`:`${q.gate} 앞에서 막으세요`)}
-self.CHARGE={T,MAP,init(a){A=a;hud()},mob,tick,mark,over,hit(t){if(!G||!t.rush||G.phase!=='go')return false;hit(t);return true},drum(){if(!G&&MAP[A.key])drum()},men:()=>G&&G.phase!=='back'?G.men.filter(m=>!m.dead&&m.rush?.role==='atk'):[],get state(){return G},get wait(){return wait}};
+self.CHARGE={ON,T,MAP,begin,get A(){return A},init(a){A=a;hud()},mob,tick(dt){tick(dt);CHARGE.more?.tick(dt)},mark,over(g,cx,cy,c){over(g,cx,cy,c);CHARGE.more?.over(g,cx,cy,c)},hit(t){if(!G||!t.rush||G.phase!=='go')return false;hit(t);return true},drum(s=MAP[A.key]?.auto){return begin(s)},men:()=>G&&G.phase!=='back'?G.men.filter(m=>!m.dead&&m.rush?.role==='atk'):[],get state(){return G},get wait(){return wait}};
 }
