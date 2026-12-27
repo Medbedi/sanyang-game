@@ -138,5 +138,5 @@ const svc={
  tohaengju:{n:'행주산성으로',draw(B){line(B,['강을 따라 내려가면 행주산성이에요. 공력 72부터 82까지의 적이 있어요.'],'배에 오르기',()=>{A.show(null);A.hop([KEY,3100,890])})}},
  fromhaengju:{n:'강 거슬러 오르기',draw(B){line(B,['남한강 들길로 돌아가요.'],'배에 오르기',()=>{A.show(null);A.hop(['namhan',1060,722])},G)}}};
 let eye=0;const look=()=>{const w=G&&A.key===KEY&&A.P.y>1110&&A.P.y<1440&&A.P.x>1690?-92:0;eye+=(w-eye)*.05;return Math.round(eye)};
-self.SIEGE={key:KEY,look,init(a){A=a;LORDS.init(a);Object.assign(a.SVC,svc);SIDES.init(a);hud()},tick,mob,spots,touch,at,seen,prop,over,start,get on(){return G}};
+self.SIEGE={key:KEY,look,init(a){A=a;LORDS.init(a);Object.assign(a.SVC,svc);SIDES.init(a);POST.init(a);hud()},tick,mob,spots,touch,at,seen,prop,over,start,get on(){return G}};
 }

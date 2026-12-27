@@ -25,7 +25,8 @@ function ways(k,S){const jp=SIDES.of(S)==='jp',W=t.way,q=J().scenes[k],out=[],fo
  for(const[id,to]of[['tohaengju','haengju'],['fromhaengju','namhan'],['tobusan','busan']]){const f=folk(n=>n.svc?.includes(id));if(f)out.push([to,'s',f.x,f.y,f.n+'에게 말 걸기',1.6])}
  const horse=folk(n=>n.horse),door={town:[q.gate?.[0],q.h],jwasu:[980,0]}[k];
  if(horse||door)for(const[to,o]of Object.entries(R.travel)){const v=jp&&o.jp?{...o,...o.jp}:o;if(to===k||v.from&&!v.from.includes(k)||v.side&&v.side!==SIDES.of(S))continue;out.push([to,'h',...door||[horse.x,horse.y],door?(k==='town'?'남쪽 길':'북쪽 길')+'에서 길 떠나기':horse.n+'에게 말 빌리기',2.4])}
- const pier=W.PIER[k],ferry=folk(n=>n.ferry);if(pier||ferry)for(const L of[R.sail,R.sail2])if(k in L)for(const to in L)if(to!==k)out.push([to,'s',...pier||[ferry.x,ferry.y],pier?'부두 끝에서 배 타기':ferry.n+'에게 배 부탁하기',2.2]);
+ const post=folk(n=>n.post);if(post)for(const to of POST.to(k,S))out.push([to,'h',post.x,post.y,post.n+'에게 말 빌리기',2.4]);
+ const ferry=folk(n=>n.hub)||folk(n=>n.ferry),pier=ferry?null:W.PIER[k];if(pier||ferry)for(const L of[R.sail,R.sail2])if(k in L)for(const to in L)if(to!==k)out.push([to,'s',...pier||[ferry.x,ferry.y],pier?'부두 끝에서 배 타기':ferry.n+'에게 배 부탁하기',2.2]);
  return out}
 function path(a,b,S){if(a===b)return[];const D={[a]:0},from={},done=new Set;for(;;){let k=null;for(const n in D)if(!done.has(n)&&(k===null||D[n]<D[k]))k=n;if(k===null)return null;if(k===b)break;done.add(k);for(const w of ways(k,S)){const d=D[k]+w[5]+(w[0]!==b&&SIDES.foe(w[0],S)?1.5:0);if(!(D[w[0]]<=d)){D[w[0]]=d;from[w[0]]=[k,w]}}}
  const out=[];for(let k=b;k!==a;k=from[k][0])out.unshift(from[k][1]);return out}
