@@ -266,8 +266,13 @@ const TRICK={
  tide(m){const[x0,y0,x1,y1]=yard(),h=(y1-y0+50)/3;for(let r=0;r<4;r++)for(let x=x0+(r%2?0:62);x<=x1;x+=124)zone({x,y:y0-10+r*h,r:47,wait:.1+r*.48,dur:.95,mul:1.05,from:m});return{t:2.2,cell:16}},
  sweep(m){zone({x:m.x,y:m.y,r:88,dur:.8,mul:1.25,from:m});zone({x:m.x,y:m.y,r:132,wait:.55,dur:.75,mul:.9,from:m});return{t:1.5,cell:15}}};
 Object.assign(TRICK,LORDS.tricks({P,zone,yard,solid,face,clamp,rnd,get FX(){return FX},get STRAY(){return STRAY}}));
+// 장수가 놓아주는 거리(마당 끝에서, 도트)와 시간(초). far 보다 멀면 세 배 빨리 놓는다
+const LEASH={near:180,far:420,t:3.5};
+function let_go(m){const k=R.mob[m.kind];Object.assign(m,{off:0,seen_:null,mad:0,met:0,add:0,half:0,trick:null,st:'idle',vx:0,vy:0,go:0,up:k.mount||null,foot:0});ZONE=ZONE.filter(z=>z.from!==m);if(foe===m)foe=null;if(seek===m)seek=null;E=WORLD[key].E=E.filter(q=>!q.add_||q.dead);say(`${k.n}에게서 벗어났어요`)}
 function brain(m,dt){const B=R.boss[m.kind],k=R.mob[m.kind],f=m.hp/k.hp;
  if(P.down||!(m.mad>0)){if(m.met&&P.down){m.met=0;m.add=0;m.trick=null;m.up=k.mount||null;m.foot=0;ZONE=[];E=WORLD[key].E=E.filter(q=>!q.add_);m.hp=k.hp;m.x=m.hx;m.y=m.hy}return false}
+ // 장수의 마당에서 멀어진 채로 있으면 놓아준다. 멀리서 계속 때리고 있으면 놓지 않는다
+ {const c=yard(),x=Math.max(c[0]-P.x,0,P.x-c[2]),y=Math.max(c[1]-P.y,0,P.y-c[3]),o=Math.max(Math.hypot(x,y),dist(m,P)-420);if(m.hp<(m.seen_??1e9)&&o<520)m.off=0;m.seen_=m.hp;m.off=o>LEASH.near?(m.off||0)+dt*(o>LEASH.far?3:1):0;if(m.off>LEASH.t){let_go(m);return false}}
  m.mad=8;foe??=m;if(!m.met){m.met=1;P.clean=1;m.add=0;m.half=0;m.gap=2.2;bark(m,B.open)}
  if(!m.half&&f<.5){m.half=1;bark(m,B.half);if(m.up){astray(m);m.foot=1;m.turn=-1;m.trick=null;m.st='idle';m.gap=1.6;ZONE=ZONE.filter(z=>z.wait<=0);FX.push({k:'dust',x:m.x,y:m.y,t:0,life:.6})}}
  if(B.adds[m.add]&&f<=B.adds[m.add][0]){const[x0,y0,x1,y1]=yard();B.adds[m.add++][1].forEach((kind,i)=>{const n={kind,hx:i%2?x1-60:x0+60,hy:(y0+y1)/2+i*14,add_:1};born(n);n.mad=30;n.hx=m.hx;n.hy=m.hy;E.push(n)})}
