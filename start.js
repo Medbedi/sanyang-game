@@ -33,7 +33,7 @@ const LESSON=[
  {n:'비기',i:3,k:[['1']],say:'일섬을 배웠어요. 상대 가까이에서 1을 누르세요. 비기는 파란 기력을 써요.',s2:'한 마리가 더 있어요.'},
  {n:'말 걸기',i:4,k:[['E']],say:'느낌표가 뜬 사람에게 다가가 E를 누르세요.'},
  {n:'먹기',i:4,k:[['F']],say:'F를 누르면 먹어서 생명력을 채워요.',s2:'오래 걸어 기운이 떨어졌어요. 주먹밥을 먹으세요.'},
- {n:'길 떠나기',i:5,k:[],say:'길을 따라 위쪽 끝까지 가면 돼요. 그다음부터는 어디로 가든 자유예요.'}];
+ {n:'길 떠나기',i:5,k:[],say:'길을 따라 위쪽 끝까지 가면 돼요. 바깥에서는 쓰러뜨린 상대가 물건을 떨어뜨려요. 가까이에서 E를 누르면 주워요.'}];
 const R=RULES,T=()=>self.__t,tid=k=>'tut_'+k,nat=k=>k.slice(4),old=(k,i)=>`old_${k}_${i}`;
 R.tut={};SKY.fix={};
 for(const[k,N]of Object.entries(NATION)){const id=tid(k),mob='tm_'+k;R.tut[id]={wake:[id,N.folk[0].x+30,N.folk[0].y+30]};R.spawn[id]=[];R.herbs[id]=[];SKY.area[id]=[0];SKY.fix[id]=N.sky;

@@ -16,7 +16,7 @@ ability:{
  dodge:{st:'agi',n:'회피',g:'전투',how:'공격을 피하기',fx:a=>`저절로 피할 확률 ${Math.min(55,Math.round(3+a*.4))}%`},
  crit:{st:'agi',n:'급소',g:'전투',how:'급소를 맞히기',fx:a=>`급소 확률 ${Math.min(70,Math.round(6+a*.4))}%`},
  herb:{st:'int',n:'약초',g:'채집',how:'약초 캐기',fx:a=>`성공 ${Math.round(Math.min(98,62+a*.8))}%`},
- skin:{st:'str',n:'가죽 벗기기',g:'채집',how:'잡은 짐승 손질하기',fx:a=>`가죽 얻을 확률 ${Math.round(Math.min(98,50+a))}%`},
+ skin:{st:'str',n:'가죽 벗기기',g:'채집',how:'짐승과 적을 잡기',fx:a=>`가죽 얻을 확률 ${Math.round(Math.min(98,50+a))}%`},
  cook:{st:'int',n:'요리',g:'만들기',how:'고기 굽고 끓이기',fx:a=>`성공 ${Math.round(Math.min(98,64+a*.8))}%`},
  brew:{st:'int',n:'약 짓기',g:'만들기',how:'약초로 탕약 달이기',fx:a=>`성공 ${Math.round(Math.min(98,58+a*.8))}%`},
  trade:{st:'cha',n:'흥정',g:'사람',how:'사고팔기',fx:a=>`값 ${Math.min(35,a*.2).toFixed(1)}% 유리`},
