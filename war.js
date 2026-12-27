@@ -81,7 +81,7 @@ function soldier(m,dt){const k=R.mob[m.kind];m.hot=Math.max(0,m.hot-dt);m.mine=M
    if(k.m==='shoot'){const p=t===A.P,v=p?240:k.gun?420:300;A.shot({x:m.x,y:m.y-h,vx:x/l*v,vy:(p?y+h-28:y)/l*v,left:p?k.range+50:l-8,seen:new Set(),from:m,gun:k.gun,air:p?0:1});if(k.gun&&seenBy(m))A.FX.push({k:'smoke',x:m.x+x/l*34,y:m.y-28+y/l*24,t:0,life:.7});if(!p)strikeAt(t,m)}
    else if(dist(m,t)<Math.min(k.hit||k.range,70)+22)strikeAt(t,m)}}if(m.w<=0){m.st='idle';m.cool=rnd(.8,1.5)}return}
  // 상대 찾기
- m.look-=dt;if(m.look<=0||t&&gone(t)){m.look=rnd(.35,.6);const see=k.m==='shoot'?195:170;let best=null,l=see;for(const o of A.E){if(!o.war||o.dead||o.rush||R.mob[o.kind].side===k.side)continue;const q=dist(m,o)+(o===m.vs?-26:0);if(q<l){l=q;best=o}}
+ m.look-=dt;if(m.look<=0||t&&gone(t)){m.look=rnd(.35,.6);const see=k.m==='shoot'?195:170;let best=null,l=see;for(const o of A.E){if(!o.war||o.dead||R.mob[o.kind].side===k.side)continue;const q=dist(m,o)+(o===m.vs?-26:0);if(q<l){l=q;best=o}}
   if(k.side!==G.me&&!A.P.down){const q=dist(m,A.P)+(m.vs===A.P?-26:0)-(m.mine>0?70:0)+(best&&best===m.vs&&!(m.mine>0)?90:0),n=A.E.reduce((a,o)=>a+(o.war&&!o.dead&&o!==m&&o.vs===A.P?1:0),0);if(q<l&&(n<4||m.mine>0&&n<6))best=A.P}m.vs=best}
  if(m.dash?.wait&&!m.vs){m.go=0;const o=SIDE[foeOf(k.side)];m.d=A.face(o.x-m.x,o.y-m.y);return}   // 돌격 북이 울리는 동안(charge.js)
  const v=m.vs&&!gone(m.vs)&&!m.dash?.home?m.vs:null;let X=0,Y=0,sp=k.sp;
@@ -103,9 +103,7 @@ function soldier(m,dt){const k=R.mob[m.kind];m.hot=Math.max(0,m.hot-dt);m.mine=M
 function leadGoal(m,s){if((m.gt||0)>G.t&&m.gi!=null)return m.gi;m.gt=G.t+6;let top=-9;G.flag.forEach((f,i)=>{const v=(f.own===s?0:1)-dist(m,f)/1500;if(v>top){top=v;m.gi=i}});return m.gi}
 // 큰 기술: 붉은 자리(우리 장수는 금빛)가 차오르면 그 안의 적이 맞는다
 function skill(m,v,q){m.sk=(m.sk??4)-.016;if(m.sk>0||q>210)return;m.sk=6.5;const s=R.mob[m.kind].side,pal=s===G.me,x=v.x,y=v.y,r=68;A.zone({x,y,r,dur:1.05,mul:1.35,rain:s==='al'?1:0,from:m,ally:pal?1:0,then(){if(!G||G.over)return;for(const t of troops(foeOf(s)))if(Math.hypot(t.x-x,(t.y-y)/.72)<r+8)strikeAt(t,m,1.6)}})}
-function lead(s,pair){G.led[s]=1;const k=R.mob[LEAD[s]],q={n:k.n,side:s,kind:LEAD[s],sq:0,j:0,k:0,d:0,p:0,lead:1};G.men.push(q);enter(q);A.sign(`${josa(k.n,'이','가')} 나섰다`);A.say(s===G.me?`${josa(k.n,'이','가')} 직접 나섰어요. 곁에서 함께 싸우세요`:`적장 ${josa(k.n,'이','가')} 나왔어요. 쓰러뜨리면 적의 사기가 크게 꺾여요`,1);
- // 일기토(duel.js): 한 사람이 나서면 상대 장수도 마주 나온다
- const e=foeOf(s);if(!pair&&self.CHARGE?.duel&&!G.led[e]){lead(e,1);const f=x=>A.E.find(m=>m.kind===LEAD[x]&&!m.dead);self.CHARGE.duel.start(f('al'),f('jp'),[1100,950],1)}}
+function lead(s){G.led[s]=1;const k=R.mob[LEAD[s]],q={n:k.n,side:s,kind:LEAD[s],sq:0,j:0,k:0,d:0,p:0,lead:1};G.men.push(q);enter(q);A.sign(`${josa(k.n,'이','가')} 나섰다`);A.say(s===G.me?`${josa(k.n,'이','가')} 직접 나섰어요. 곁에서 함께 싸우세요`:`적장 ${josa(k.n,'이','가')} 나왔어요. 쓰러뜨리면 적의 사기가 크게 꺾여요`,1);}
 // ---------- 한 순간씩 ----------
 // 탄금대와 달천 벌은 남북이 뒤바뀌는 곳이 있다(일본 진영은 남쪽 끝). 넘어온 뒤 길목을 벗어나 걸음을 한 번 멈출 때까지는 곧장 되돌아가지 않게 한다
 let was_=null,held=0;const PAIR=[KEY,'tangeum'];
@@ -159,5 +157,5 @@ const says={al:'충주로 갈 사람을 찾는다. 신립 장군이 달천 벌�
 for(const[at,id,x,y]of[['town','wr_town',470,900],['hanyang','wr_hy',920,1730],['yoyang','wr_yy',1180,1660]])put(at,[{id,n:'모병하는 군관',x,y,wear:w.off,say:says.al,svc:['towar']}]);
 for(const[at,id,x,y]of[['tsushima','wr_ts',960,1180],['busan','wr_bs',740,940]])put(at,[{side:'jp',id,n:'모병하는 무사',x,y,wear:w.kat,say:says.jp,svc:['towar']}]);
 for(const id of['dc_off','dc_joff'])R.folk.find(f=>f.id===id).svc=['war','warhome'];
-self.WAR={get held(){return held>0||A.key!==was_&&PAIR.includes(was_)&&PAIR.includes(A.key)},key:KEY,T,EDGE,svc,init(a){A=a;Object.assign(a.SVC,svc);hud()},tick,mob(m,dt){if(!G)return false;if(m.rush?.role==='duel'&&self.CHARGE.mob(m,dt))return true;soldier(m,dt);return true},start,rise,rally,floor,poles,pole,over,panel,get on(){return G&&!G.over?G:null},get state(){return G},field,toward,enter,SIDE,FLAG};
+self.WAR={get held(){return held>0||A.key!==was_&&PAIR.includes(was_)&&PAIR.includes(A.key)},key:KEY,T,EDGE,svc,init(a){A=a;Object.assign(a.SVC,svc);hud()},tick,mob(m,dt){if(!G)return false;soldier(m,dt);return true},start,rise,rally,floor,poles,pole,over,panel,get on(){return G&&!G.over?G:null},get state(){return G},field,toward,enter,SIDE,FLAG};
 }

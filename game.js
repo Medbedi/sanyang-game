@@ -142,7 +142,7 @@ function lay(k){const T=S.rest??={};for(const i in T)if(!restLeft(i))delete T[i]
 // 기여도: 적이 잃은 생명력 가운데 내가 깎은 몫. 마지막 한 대를 내가 치면 예전처럼 다 받고, 아군이 쓰러뜨리면 몫만큼 받는다
 // SHARE.item 보다 적으면 물건과 엽전을 못 갖고, 의뢰와 명성에도 들지 않는다
 const SHARE={item:.3},partOf=m=>m.me>0?m.me/(m.me+(m.oth||0)):0;
-function wound(m,d,me){if(me&&m.rush?.role==='duel'){CHARGE.duel?.no();return}if(m.hp>=R.mob[m.kind].hp)m.me=m.oth=0;const q=Math.max(0,Math.min(d,m.hp));if(me){m.me=(m.me||0)+q;CHARGE.mark(m,q)}else{m.oth=(m.oth||0)+q;self.SND?.fray(m)}m.hp-=d}
+function wound(m,d,me){if(m.hp>=R.mob[m.kind].hp)m.me=m.oth=0;const q=Math.max(0,Math.min(d,m.hp));if(me){m.me=(m.me||0)+q;CHARGE.mark(m,q)}else{m.oth=(m.oth||0)+q;self.SND?.fray(m)}m.hp-=d}
 function shared(m){self.SND?.fall(m);const k=R.mob[m.kind],p=partOf(m),ok=p>=SHARE.item;m.hp=0;m.dead=m.dead||.001;m.burn=null;m.vs=null;astray(m);m.back=k.late||rnd(18,30);m.part=p;m.taken=ok?0:1;if(foe===m)foe=null;if(seek===m)seek=null;if(!p)return 0;
  if(ok){if(LEVEL.lone(m.kind))lay(m.kind);const b=LEVEL.base(m.kind);S.kills[b]=(S.kills[b]||0)+1;tally(m.kind);felled(m,p);loot_(m,k);if(Math.random()<p)drop_(m,k)}
  const x=k.xp?R.xpOf(Math.max(1,Math.round(k.xp*p)),S.lv,k.lv):0;exp(x);say(`${k.n}: 아군이 쓰러뜨렸어요. 기여도 ${Math.max(1,Math.round(p*100))}%${x&&S.lv<R.lvMax?`, 경험치 +${x}`:''}${ok?'':'. 기여도가 낮아 물건은 못 가져요'}`);return p}
