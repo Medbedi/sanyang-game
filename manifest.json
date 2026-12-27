@@ -1,6 +1,6 @@
 {
 "format": 1,
-"version": "1798349707-4c35",
+"version": "1798350342-c712",
 "files": {
 "Galmuri-LICENSE.txt": {
 "h": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1",
@@ -199,8 +199,8 @@
 "n": 895412
 },
 "data.json": {
-"h": "f1edda08e6fa8148527243b9331c1d365a853dd539e9850814fbf16698e0892f",
-"n": 11408533
+"h": "e878878dae93887bb3d5d9d1ccfc8dcf300d7ef74912051ca5698684c4970eb0",
+"n": 11425471
 },
 "drum.js": {
 "h": "fbbe6eb33772eb78cc2c3289fb3293aeb062edce9755bbbd0c1582fb1bcc93a9",
@@ -231,8 +231,8 @@
 "n": 20683
 },
 "game.js": {
-"h": "703c7fe6dacf15bb6e2566abe7a86d3bd68fd5c473057fcb75d9b1ae370b4d19",
-"n": 162689
+"h": "3b4b5bbaf3cc861247d5952ee7ac5e15e5db4fc239daa15b026788857ca21b7c",
+"n": 162732
 },
 "gear.json": {
 "h": "be7a50098984e755123241ff7d3c4ba00d7aa7017ee7ee51e296e52f60861587",
@@ -447,8 +447,8 @@
 "n": 8726
 },
 "lands.js": {
-"h": "44ce8e30d53dade60b33ffdda3af103e57e867d9a2489602620f11319694a8d9",
-"n": 21988
+"h": "73d08db455cdf589528572a38dd4f04c80f80a1068a7352818693dcdcc4b4d52",
+"n": 22348
 },
 "level.js": {
 "h": "aba4aa83d96e9bf2876f0bf7b6a71c2f3b6eb0b65bcabcd8235e020564948103",
@@ -659,7 +659,7 @@
 "n": 853226
 },
 "ranks.js": {
-"h": "bf364cb5b0ed1730bc39b34126dbc84c1214436f3995de618862163e75aa8ee1",
+"h": "bfdab11de803f1cc396a38b771a728175fc44c9b7521e454223f720a0383e47e",
 "n": 4739
 },
 "rides.png": {
@@ -679,7 +679,7 @@
 "n": 252849
 },
 "rules.js": {
-"h": "f4dfebcbc969dd82bde3bb841e796d3e9dd42930711ef091227e603972ea5153",
+"h": "b4c6c54d2d726df89a0978cee5da36385df6fc97863a5741abb452f770ff8758",
 "n": 46895
 },
 "saejae-things-glow.png": {
@@ -795,16 +795,16 @@
 "n": 58346
 },
 "tangeum-things-glow.png": {
-"h": "a9e9aa89f9b61c6ff9a62c01144c73cade750066a709d3a260bf37dac8b36f28",
-"n": 8282
+"h": "d475fd1b93244ad803d2403571766cd23992505808bedf9d5a5951a602957b14",
+"n": 2669
 },
 "tangeum-things.png": {
-"h": "a8ad38afe18b795bc2f05d3e67e0c876b696d161ec382d711ca4b2a8c3a670e9",
-"n": 710996
+"h": "8ab3580e144ac27878d17f350fb8d95364ca4e11749dc6a1543646ab650ef286",
+"n": 755669
 },
 "tangeum.png": {
-"h": "5207d179d45e4065831203b8fcab2a16e7ba0ba35ba5f5bdd929effa189ce4d9",
-"n": 475779
+"h": "48a69748f83cddde7d4e8859132d7474d0cbd85ad8d4eaf18f4d5f761744f6ee",
+"n": 529961
 },
 "things.png": {
 "h": "45e7d5b59976d3cfd890e7525f715fdeb82d8c187757c890c245415c749d0fa0",
@@ -1015,5 +1015,5 @@
 "n": 637306
 }
 },
-"at": "799786c577ac2a0e2ba24c63fb1a8dfe9502010f"
+"at": "44c4c78f0aff47eac0b3a4433adca918baf9e0db"
 }
