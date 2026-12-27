@@ -1,6 +1,6 @@
 {
 "format": 1,
-"version": "1798351132-42dc",
+"version": "1798351199-5cba",
 "files": {
 "Galmuri-LICENSE.txt": {
 "h": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1",
@@ -159,8 +159,8 @@
 "n": 13075
 },
 "charge.js": {
-"h": "1f4092037726ea24270286e98902720024dc9a02661bf8d4c1904c108c50cd0c",
-"n": 15173
+"h": "7d3c3a8b060a52af05c98bf6095f22293c42787642f9822c8123f1e0d4d334d4",
+"n": 21331
 },
 "cheollyeong-things-glow.png": {
 "h": "c517a2db3ca8dbc9a9a247ea1e060e093b61607440b3da13b0f5fb82fb9a64d8",
@@ -215,8 +215,12 @@
 "n": 11425730
 },
 "drum.js": {
-"h": "fbbe6eb33772eb78cc2c3289fb3293aeb062edce9755bbbd0c1582fb1bcc93a9",
-"n": 3754
+"h": "91fed3b09f47bdced7e342a6252df44404d2480490b9432f4dbeea97d07b0ebb",
+"n": 3896
+},
+"duel.js": {
+"h": "5e69ca19c0aa81d4c9dbb6268423e7b6c26bc21239162db590976448e32cbc58",
+"n": 8513
 },
 "fame.js": {
 "h": "a8f525abceabbe3ce645ea294787085bc3c0496b5289c619c69fa25d1be61f89",
@@ -243,8 +247,8 @@
 "n": 20683
 },
 "game.js": {
-"h": "3bb1b973a8f1c44dcacdf3417e232ea1b4b199f30f4d7e8536c8b3e53e3df8d0",
-"n": 164269
+"h": "18c78416baf63ccbd9508f92fea93d8a81e53e6ca2e2aa97fb5a39c8b47c6edb",
+"n": 164324
 },
 "gear.json": {
 "h": "be7a50098984e755123241ff7d3c4ba00d7aa7017ee7ee51e296e52f60861587",
@@ -379,8 +383,8 @@
 "n": 406395
 },
 "index.html": {
-"h": "23cff9dfb59fefbb6ddaeef1d05613ed5b472bdec1ba65d02c638fc76cec677b",
-"n": 13932
+"h": "ba7abf482c228c898cd50fcc6eadf9d6fba15e90e0a9cc41efd72f06d0caf7e3",
+"n": 13963
 },
 "jabi-things-glow.png": {
 "h": "8f90b5b1ddf3e6f1f1ea9d49d318dae252c0b7b70511febcc4b9a014335154c7",
@@ -655,8 +659,8 @@
 "n": 632011
 },
 "pc.css": {
-"h": "935628db4a53237319efbdceb004cd2298018a134c2065db5a2112b550784554",
-"n": 27551
+"h": "a69b52722d18221a978ab24c0c98047066059a45d01696cf77009047090f1d98",
+"n": 27701
 },
 "pc.js": {
 "h": "08ee2fddec61d657cbcf352ffd4d5978a062f26e251a1f90504911e5e4707120",
@@ -1063,8 +1067,8 @@
 "n": 1426425
 },
 "war.js": {
-"h": "d997f6e8026e8efe723057df964707ed65a4ff4c5c4037d833c091221b4af57a",
-"n": 26230
+"h": "710d2ab2b52b8cbb7f94cf527bb5d7077284dc0ccdc88849a06508910cd7c048",
+"n": 26943
 },
 "weapons.webp": {
 "h": "fa846e2622a8866e5aa4e4ec914dd0f8fb9d9add480ab0561576f56942eb0a8a",
@@ -1159,5 +1163,5 @@
 "n": 637306
 }
 },
-"at": "148b1c594802112948f5cfb04ade01a3119e4b84"
+"at": "c640c658d9c17dda7f1d6e13f5d248f766f47930"
 }
