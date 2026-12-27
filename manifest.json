@@ -1,6 +1,6 @@
 {
 "format": 1,
-"version": "1798350610-f132",
+"version": "1798350849-8c1e",
 "files": {
 "Galmuri-LICENSE.txt": {
 "h": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1",
@@ -17,6 +17,18 @@
 "Galmuri14.woff2": {
 "h": "79b34b22b86536d0fe9ebe7105dd5f20f56558d691c67a0c6432807a03ec5a82",
 "n": 564892
+},
+"a-night.mp3": {
+"h": "0127bc2fa366a8a0c2f6f933d05696369f1579bb39fed6bce9ef6895487c368f",
+"n": 203332
+},
+"a-rain.mp3": {
+"h": "0d205aa6beacda5a5d3a2916271d47b04cadde87566c5826664d67082b413f41",
+"n": 203332
+},
+"a-wind.mp3": {
+"h": "c815a319756f54e14ef161bfa9b8906facd63997f285943379a9fd8452bb719b",
+"n": 203332
 },
 "anju-things-glow.png": {
 "h": "f94cec25b9e11386d3b1be33ca822207d7c769a499d1a1030df3b2d16a70d1d5",
@@ -231,8 +243,8 @@
 "n": 20683
 },
 "game.js": {
-"h": "551ce36cd85f2c3be07017d6f7e40de913bfcbc433d0dfc563f0e425ef197fd5",
-"n": 163600
+"h": "3a161f5195fbb530ee84b039d382ecac78d8c3a8f56cb8cd44c7573667ae91b8",
+"n": 163796
 },
 "gear.json": {
 "h": "be7a50098984e755123241ff7d3c4ba00d7aa7017ee7ee51e296e52f60861587",
@@ -367,8 +379,8 @@
 "n": 406395
 },
 "index.html": {
-"h": "74a25efd1181988cb9c5ca103c67faf9b5edfb7452f89230cabf767f3fc8a290",
-"n": 13869
+"h": "1f6516051b464ee592bfbcf65bf7ffc6cdfa29915d32c28db9227a3ee075cd40",
+"n": 13901
 },
 "jabi-things-glow.png": {
 "h": "8f90b5b1ddf3e6f1f1ea9d49d318dae252c0b7b70511febcc4b9a014335154c7",
@@ -469,6 +481,34 @@
 "lords.js": {
 "h": "bf15e296770c50f8e432858fb044df53e2d5c894105be74c0f21e88925ce0bc6",
 "n": 20446
+},
+"m-field.mp3": {
+"h": "166709b51518ae3014b7429ffe5c9ee3eda9da7aeb4881cf35c537349439dd8b",
+"n": 1161503
+},
+"m-hunt.mp3": {
+"h": "da825ff670a11828c9452439f0ff8f16d432ef1f589e103b09fbf64f1d3c5dc8",
+"n": 883195
+},
+"m-japan.mp3": {
+"h": "0f8203cd6fe3f31dd49062db33dad368104bf49d3e12a2eeb50ae61c2ef5cfd3",
+"n": 1076292
+},
+"m-ming.mp3": {
+"h": "a895da0a9c2cdb004cbdfa82f20cf11eefe7e61a4c9d6c581ab1a0b560af6a27",
+"n": 1010097
+},
+"m-title.mp3": {
+"h": "35bf1acab1a56c206c8c146ba2bd10f5ae70d8155d5b91fb30a60d1b024b6dca",
+"n": 1235377
+},
+"m-town.mp3": {
+"h": "8be3802ec91e21a48efa7ac752e4558880eb60b8ad2fd8644fd8afbbb4e87c00",
+"n": 1176497
+},
+"m-war.mp3": {
+"h": "00ca235d12ffd53dddb634c87405812d77730642f6a9484d5fa6bd0625938f4c",
+"n": 1141389
 },
 "mangru-things-glow.png": {
 "h": "a3f10f2f872e82328fe07a9ad604ef4e34c7941b2e8ea8052a635e5a86b7d1aa",
@@ -615,8 +655,8 @@
 "n": 632011
 },
 "pc.css": {
-"h": "ad7ec23c3ccbe7287f88c61368037b1d8bcda3dc55ef1d7ed9f03ad32c3ba7f0",
-"n": 27152
+"h": "935628db4a53237319efbdceb004cd2298018a134c2065db5a2112b550784554",
+"n": 27551
 },
 "pc.js": {
 "h": "08ee2fddec61d657cbcf352ffd4d5978a062f26e251a1f90504911e5e4707120",
@@ -681,6 +721,102 @@
 "rules.js": {
 "h": "b4c6c54d2d726df89a0978cee5da36385df6fc97863a5741abb452f770ff8758",
 "n": 46895
+},
+"s-boss.mp3": {
+"h": "8ecedfa7561f783451dcf13027dd3b8cd0ab5cbc65e1e4449840585ed9cca31d",
+"n": 87035
+},
+"s-bow.mp3": {
+"h": "b975e343c2720d607c91eb93b791daee762aad323ae36185ce29c5fa28f77ad3",
+"n": 16191
+},
+"s-clash.mp3": {
+"h": "00c1c88ca958ae5bec7643eefdfa434976064126cef842b11a9d9499f463f0af",
+"n": 11489
+},
+"s-coin.mp3": {
+"h": "35fc5791470f6b8084e9979e997464afff8727031d75bb2ef1fdb5d4e3259ab5",
+"n": 13683
+},
+"s-fall.mp3": {
+"h": "b0283d39237cd48ade8fccf151a502a0de8873a4257a8a2a672d0a7940aa6ccc",
+"n": 14937
+},
+"s-guard.mp3": {
+"h": "dc4060c3e8ae3d37a5552a3eeb9bd5a80f526d7147441704799d519aab6a5511",
+"n": 10549
+},
+"s-gun.mp3": {
+"h": "f07f20275a48c2e05a6112d639c4390fc7a106f531a7650f2bf7666118ec3ede",
+"n": 14937
+},
+"s-hit-blunt-a.mp3": {
+"h": "46cbfdaebc0a8bb30b72a50cdcf70e87b3c7802175112e64f8248bde96028948",
+"n": 10235
+},
+"s-hit-blunt-b.mp3": {
+"h": "f06e91dde20280d86dbbf87291b3b5c7f7aead4bf2f846a9c95730f5f8b5f3eb",
+"n": 10235
+},
+"s-hit-chain-a.mp3": {
+"h": "a2f4b853acbf87364b33ff88d91d137f9670b4a1cb20f5ea6c45473e3f4931ec",
+"n": 12116
+},
+"s-hit-chain-b.mp3": {
+"h": "0317045546cccc07a7a3b3346cac7ccb23dd7cc630bbf758ac40105ad1eebfd7",
+"n": 12743
+},
+"s-hit-cloth-a.mp3": {
+"h": "b512ff5fdc7c740e84d138219dcc083ed72690c6d0d6c776c8feb8cb42867b82",
+"n": 12429
+},
+"s-hit-cloth-b.mp3": {
+"h": "359d6493fea2e2a8b9c35f105ee82cabce17e07f8c3d201dd914ec0956b02a56",
+"n": 12116
+},
+"s-hit-hide-a.mp3": {
+"h": "d0489361ea581a3f486536d46477d3bc999f86f7a889a9d0810b8391bf740879",
+"n": 10862
+},
+"s-hit-hide-b.mp3": {
+"h": "ea582085fa4e05854a79bc1ef8c7aabd976e113b49a0a00e7820f59de912281b",
+"n": 10862
+},
+"s-hit-leather-a.mp3": {
+"h": "85eccc9ed01c8a9ca32610425a72dcd5f8be61f5bbe47d421f1984243cb66551",
+"n": 11802
+},
+"s-hit-leather-b.mp3": {
+"h": "422c0d63682c119c326f344f3889a2d84e64c6856e92cdbe31a72efaccc54677",
+"n": 12116
+},
+"s-hit-plate-a.mp3": {
+"h": "3828fbbaefbdc1362eb7cf7c91fdf37a7e99259f7504bea2bcb40a77ae4156de",
+"n": 12429
+},
+"s-hit-plate-b.mp3": {
+"h": "b1d381e5ac4abf344b39dd29fa36dfde792cb223f17b83e07e2662fc98277566",
+"n": 12743
+},
+"s-level.mp3": {
+"h": "ec2bbd21e68edf6d4a62adfad7ed07d04aa6ba97cc2360cf5c3157d301775b15",
+"n": 52657
+},
+"s-open.mp3": {
+"h": "4371337517bd8b5c3de098b6e24067fe5c760f537da7335c946acec124796486",
+"n": 10549
+},
+"s-skill.mp3": {
+"h": "6d51fc6473f676512441c39d8bf8f1fa36fd3485aef3c7a0149147630c49647c",
+"n": 23401
+},
+"s-step.mp3": {
+"h": "43f954b46a04f04743ca450f3384ed6698c8d86ab782fb172e0be6e7d4b150e4",
+"n": 21207
+},
+"s-swing.mp3": {
+"h": "f2524e715441fac38bb076a9995dc471672d8e87bf09777cdb72f3b428569363",
+"n": 12429
 },
 "saejae-things-glow.png": {
 "h": "324b3fb52a2fd84e8820ce6d955963cb83a83508960c7aae076e05261cfb15ca",
@@ -773,6 +909,10 @@
 "songni.png": {
 "h": "990dbc5fd532bbc623010e407ea869b21eb38a8c928fbddcb2857f7cf1fec91e",
 "n": 514701
+},
+"sound.js": {
+"h": "87e1fec31108931adb02a76e2d828f577267c296d151a62835211ca6e0a938b6",
+"n": 9813
 },
 "start.js": {
 "h": "896f936bb20accddbd016eab0047414c5aa72bfa9649a568b3a86dd32b02d1bc",
@@ -1015,5 +1155,5 @@
 "n": 637306
 }
 },
-"at": "4e05552c76106abb70d521bb712dafe38fa1b81a"
+"at": "c6f245a6e6cf019c290b7bad9e263a296b438936"
 }
