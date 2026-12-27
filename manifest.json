@@ -1,6 +1,6 @@
 {
 "format": 1,
-"version": "1798346577-8f5d",
+"version": "1798346902-137a",
 "files": {
 "Galmuri-LICENSE.txt": {
 "h": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1",
@@ -223,8 +223,8 @@
 "n": 20683
 },
 "game.js": {
-"h": "136efc49be20367eafdf636c507a9938be7f3939312a780ce49c1be991a31371",
-"n": 159839
+"h": "c514b6cfde841cc752e2fe930c572ac6fd59fd18610da47363ff0b2154ad9ddc",
+"n": 161107
 },
 "gear.json": {
 "h": "be7a50098984e755123241ff7d3c4ba00d7aa7017ee7ee51e296e52f60861587",
@@ -611,8 +611,8 @@
 "n": 25454
 },
 "pc.js": {
-"h": "8d4d21525844448e0e9996d7ed2e5f7cdbea98e6219e38fd9a350f9e25b28866",
-"n": 22355
+"h": "587af4a2b23a3f663d35aae4fcbd779539815d70e44b1c7995f7db7044ec941c",
+"n": 22366
 },
 "pets.png": {
 "h": "4f4566d77d430a937ad1039dfab733946c984104cef0a2b17578507393b9240a",
@@ -671,8 +671,8 @@
 "n": 252849
 },
 "rules.js": {
-"h": "9b016ccc7f24eb68600293fea0b71fe26fc27a9d81a5719fb8995b7cb4cde5af",
-"n": 46898
+"h": "f4dfebcbc969dd82bde3bb841e796d3e9dd42930711ef091227e603972ea5153",
+"n": 46895
 },
 "saejae-things-glow.png": {
 "h": "324b3fb52a2fd84e8820ce6d955963cb83a83508960c7aae076e05261cfb15ca",
@@ -767,8 +767,8 @@
 "n": 514701
 },
 "start.js": {
-"h": "bb2bb4aedbe04dd77b7afa9a5804ce0d42881c9dbb36bbcb54131f994da58cff",
-"n": 18593
+"h": "42844e2ee1d06190e4cd24f555dc16972277b73506a60ec291e2c0be5cdb29f7",
+"n": 18651
 },
 "sunwae-things-glow.png": {
 "h": "b4df9c82f33b06806bdc451a896e414e9c3d3c5c0d199b0a9f1aa2f677f46370",
@@ -1007,5 +1007,5 @@
 "n": 637306
 }
 },
-"at": "e47a392b17fd0557efec4dddc7750866de97caff"
+"at": "31a4ecbec2d7b1fee818e676bce39ae90d62fa42"
 }
