@@ -121,3 +121,5 @@ html.w560 #war{width:196px;top:104px;padding:7px 9px}html.w560 #war .fd{min-heig
 #rush i{display:block;height:9px;background:#07080c;border:1px solid #3c3a40;margin-top:3px}#rush u{display:block;height:100%;background:#4a7aa8}#rush.jp u{background:#a83e2c}
 /* 돌격 북 */
 #drum{position:fixed;left:10px;top:112px;width:200px;padding:8px 12px;text-align:left;color:var(--ink);background:url(c-cloth.png) 0 0/48px;border:1px solid var(--edge);border-radius:0;box-shadow:inset 0 0 0 1px var(--hi),inset 0 0 0 2px var(--lo),inset 0 0 0 3px var(--edge);z-index:2;min-height:0;cursor:pointer}#drum[hidden]{display:none}#drum b{display:block;font-weight:400;font-size:14px;color:var(--gold)}#drum small{display:block;font-size:12px;margin-top:2px}#drum.no{opacity:.72}
+/* 소리(sound.js) */
+#w-set #snd label{display:flex;align-items:center;gap:8px}#snd input{flex:1;min-width:0;height:22px;accent-color:var(--gold);cursor:pointer}#snd b{font-weight:400;width:28px;text-align:right;color:var(--gold)}#w-set .c{max-height:calc(var(--vh) - 172px);overflow:auto}#w-set .src{margin-top:10px;color:var(--dim)}#w-set summary{cursor:pointer}#w-set .src a{color:var(--gold)}
