@@ -1,6 +1,6 @@
 {
 "format": 1,
-"version": "1798350510-5004",
+"version": "1798350610-f132",
 "files": {
 "Galmuri-LICENSE.txt": {
 "h": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1",
@@ -615,12 +615,12 @@
 "n": 632011
 },
 "pc.css": {
-"h": "6acc0f3b1063b42ff2ed927003ee2ae4603190da388aceae1a8c73d0293cc393",
-"n": 26566
+"h": "ad7ec23c3ccbe7287f88c61368037b1d8bcda3dc55ef1d7ed9f03ad32c3ba7f0",
+"n": 27152
 },
 "pc.js": {
-"h": "39c4bbee7a1dcac1be5c2152b1a91b85276a71272082c1a2b0e8b79306395c50",
-"n": 22528
+"h": "08ee2fddec61d657cbcf352ffd4d5978a062f26e251a1f90504911e5e4707120",
+"n": 22530
 },
 "pets.png": {
 "h": "4f4566d77d430a937ad1039dfab733946c984104cef0a2b17578507393b9240a",
@@ -795,16 +795,16 @@
 "n": 58346
 },
 "tangeum-things-glow.png": {
-"h": "d475fd1b93244ad803d2403571766cd23992505808bedf9d5a5951a602957b14",
-"n": 2669
+"h": "b54791ea58df1b061d88dcc69b2f0ffeed709a4de0dbbebc0a4e81bcf6b750a6",
+"n": 8439
 },
 "tangeum-things.png": {
-"h": "8ab3580e144ac27878d17f350fb8d95364ca4e11749dc6a1543646ab650ef286",
-"n": 755669
+"h": "b78d792f965869d06b1d7966789b22bbb7c3cdc021af2d69ee0d1b0c014c7976",
+"n": 761439
 },
 "tangeum.png": {
-"h": "48a69748f83cddde7d4e8859132d7474d0cbd85ad8d4eaf18f4d5f761744f6ee",
-"n": 529961
+"h": "39a518af332e11f43bb5a586e97df27d857e9916e88c022b162188e1eac0dee4",
+"n": 535731
 },
 "things.png": {
 "h": "45e7d5b59976d3cfd890e7525f715fdeb82d8c187757c890c245415c749d0fa0",
@@ -931,8 +931,8 @@
 "n": 9913
 },
 "worldmap.js": {
-"h": "1560932eabb82555a592418c15407bef1ad4500bf900dd1f3294ea2b0e02ebb7",
-"n": 16473
+"h": "d4adc038d0b7e4e5a9b881aa7ae1531309f33c7fc617134e2a127d7e3c0240e8",
+"n": 26618
 },
 "worldmap.webp": {
 "h": "1d8138211d15b8c8c882593be06085caa521cc1f68007e7895540519aa9506ac",
@@ -1015,5 +1015,5 @@
 "n": 637306
 }
 },
-"at": "e56d0a82d01039f1e74e82ee7fa5ac9f519e6f99"
+"at": "4e05552c76106abb70d521bb712dafe38fa1b81a"
 }
