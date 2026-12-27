@@ -54,7 +54,7 @@ function enter(q){const b=SIDE[q.side],[x,y]=A.free(b.x+rnd(-215,215),b.y+rnd(-4
 function close(){if(!G)return;const g=G;G=null;A.restore(KEY,g.keep);if(A.key===KEY){A.foeOff();A.P.calm=9}hud()}
 const quit=()=>{A.say('싸움터를 떠났어요. 이번 싸움은 셈하지 않아요',1);close()};
 function finish(win){const S=A.S,y=G.you,won=win===G.me;G.over=1;G.win=win;S.war??={n:0,win:0,best:0};S.war.n++;if(won)S.war.win++;S.war.best=Math.max(S.war.best,y.p);
- const f=R.foe(G.lv),part=Math.min(1,y.p/T.xp.full),x=Math.round(f.xp*(won?T.xp.win:T.xp.lose)*part),c=Math.round(f.coin[1]*(won?8:4)*part),fame=Math.round((won?24:10)*part);G.gain={x,c,fame};S.coin+=c;if(fame)A.renown(fame);if(x)A.exp(x);A.save();A.P.act=null;A.show('war')}
+ const f=R.foe(G.lv),part=Math.min(1,y.p/T.xp.full),x=Math.round(f.xp*(won?T.xp.win:T.xp.lose)*part),c=Math.round(f.coin[1]*(won?8:4)*part),fame=Math.round(FAME.gain.war[won?0:1]*part);G.gain={x,c,fame};S.coin+=c;if(fame)A.renown(fame);if(x)A.exp(x);A.save();A.P.act=null;A.show('war')}
 // ---------- 쓰러짐과 전공 ----------
 const near=(p,r)=>G.flag.some(f=>dist(p,f)<r);
 function feed(a,b,s){G.feed.unshift({a,b,s,t:G.t});G.feed.length=Math.min(5,G.feed.length)}

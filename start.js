@@ -46,7 +46,7 @@ function init(J){const G=J.gear;for(const[k,N]of Object.entries(NATION)){for(con
 const isOpen=k=>!!T().J.scenes[NATION[k].home[0]],home=S=>NATION[S?.nation]?.home[0]||'town';
 // 튜토리얼을 마치거나 건너뛰면 누구나 똑같은 몸과 짐으로 세계에 들어간다
 function finish(S){const k=S.nation,a=old(k,'sword'),b=old(k,'vest');delete S.tut;for(const i of[a,b])if(!S.own.includes(i))S.own.push(i);S.eq={...S.eq,right:S.eq.right||a,armor:S.eq.armor||b};
- S.ab={blade:[5,0]};S.sk={s_blade:[1,0]};S.bag={roast:3,onigiri:3};S.coin=120;S.lv=1;S.xp=0;S.kills={};S.cnt={};S.fame=0;S.tt={};S.title=null;S.aff={};S.gift={};S.talk={f:{},seen:{},got:{},who:{}};S.q={};S.fall=[];S.hp=68;S.ki=33;return S}
+ S.ab={blade:[5,0]};S.sk={s_blade:[1,0]};S.bag={roast:3,onigiri:3};S.coin=120;S.lv=1;S.xp=0;S.kills={};S.cnt={};S.fame=0;S.fv=2;S.tt={};S.title=null;S.aff={};S.gift={};S.talk={f:{},seen:{},got:{},who:{}};S.q={};S.fall=[];S.hp=68;S.ki=33;return S}
 let hail=0;
 function leave(){const t=T(),S=t.S;if(t.moving)return;const H=NATION[S.nation].home;finish(S);S.hp=t.maxHp();S.ki=t.maxKi();if(t.open)t.show(null);hail=1;t.hop([...H])}
 // ---------- 튜토리얼 진행 ----------

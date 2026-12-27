@@ -74,7 +74,7 @@ function spawn(kind,lane,i){const l=lane===4?i%3:lane,[x,y,tx]=LANE[l],u=kind===
 function next_(){G.n++;const W=WAVE[G.n];if(!W){win();return}G.t=0;G.q=W[2].flatMap(([t,k,n,l])=>Array.from({length:n},(_,i)=>[t+i*.35,k,l,i]));G.on=1;A.sign(W[0]);A.say(W[1],1);hud()}
 function rest(){G.on=0;G.t=G.n===5?12:9;for(const k of['out','in','base'])if(G.hp[k]>0)G.hp[k]=Math.min(HP[k],G.hp[k]+HP[k]*.18);G.fire=[];A.P.calm=9;A.heal(.35);
  if(G.n===5){G.ship=1;for(const k in cool)cool[k]=0;A.say('한강으로 화살을 가득 실은 배가 들어왔어요. 화차를 다시 쏠 수 있어요',1)}else A.say(`${G.n+1}번째 부대가 물러났어요. 군사들이 목책을 고치고 있어요`,1)}
-function win(){const S=A.S,one=!S.cnt.haengju;S.cnt.haengju=(S.cnt.haengju||0)+1;const x=Math.round(R.foe(82).xp*(one?40:16));A.exp(x);A.renown(one?300:80);A.sign('행주산성을 지켜 냈다');A.say(`일곱 부대를 모두 막아 냈어요. 경험치 +${x}`,1);reset();A.save()}
+function win(){const S=A.S,one=!S.cnt.haengju;S.cnt.haengju=(S.cnt.haengju||0)+1;const x=Math.round(R.foe(82).xp*(one?40:16));A.exp(x);A.renown(FAME.gain.siege[one?0:1]);A.sign('행주산성을 지켜 냈다');A.say(`일곱 부대를 모두 막아 냈어요. 경험치 +${x}`,1);reset();A.save()}
 function breach(k){G.hp[k]=0;G.fire=G.fire.filter(f=>f.k!==k);A.shake(.5);A.clearNav(KEY);const[y,c,w]=k==='out'?[OUT,RA,210]:[IN,RB,175];for(let x=c-w;x<c+w;x+=52)A.FX.push({k:'smoke',x,y:y-10,t:-Math.random()*.3,life:1.3,big:1});
  if(k==='out'){A.say('바깥 목책이 무너졌어요. 안쪽 목책으로 물러나세요',1);A.H.forEach(n=>{if(/^hj_a\d/.test(n.id)){const i=+n.id.slice(4);n.hx=n.x=2170+i*46;n.hy=n.y=974+i%2*8}if(/^hj_[wm]/.test(n.id)){n.hx=n.x=2240+(n.sx%5)*60;n.hy=n.y=880+(n.sx%3)*14;n.r=0}})}else A.say('안쪽 목책마저 무너졌어요. 장대를 지키세요',1)}
 function harm(k,d){if(!G||G.hp[k]<=0)return;G.hp[k]-=d;G.hit=k;if(G.hp[k]<=0){if(k==='base')lost('장대가 무너졌어요. 군사들이 강가로 흩어졌어요');else breach(k)}}
